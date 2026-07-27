@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Upper extremity muscle table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Literata:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16191c; --ink2:#4a5058; --ink3:#858c93;
+  --paper:#f3f5f1; --panel:#ffffff; --rule:#dde1da; --rule2:#c3c9bf;
+  --ok:#1f6f4a; --okbg:#e3efe6; --okline:#8fc0a2;
+  --part:#8a5d00; --partbg:#faeed3; --partline:#ddb862;
+  --miss:#a32f2a; --missbg:#f7e2e0; --missline:#dda19c;
+  --root:#a86a0b; --lat:#66499b; --post:#1a6a60; --med:#9d3651; --cran:#2c5893;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --ser:'Literata',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px 80px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:20}
+.hbar{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.02em;margin:0}
+.brand em{font-style:normal;color:var(--ink3);font-weight:400}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.02em}
+.modes{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.modes button{background:none;border:1px solid transparent;border-radius:999px;padding:6px 13px;font-size:14px;color:var(--ink2)}
+.modes button:hover{background:#e9ece5}
+.modes button[aria-current="true"]{background:var(--ink);color:#fff}
+
+/* ---------- filter row ---------- */
+.filters{border-bottom:1px solid var(--rule);background:var(--paper)}
+.frow{max-width:1060px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flabel{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-right:2px}
+.chip{background:none;border:1px solid var(--rule2);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--ink2)}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font-family:var(--mono);font-size:11px;opacity:.65;margin-left:5px}
+
+/* ---------- generic ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin:0 0 6px}
+h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:2px}
+.btn{background:var(--panel);border:1px solid var(--rule2);border-radius:2px;padding:9px 16px;font-size:14px;color:var(--ink)}
+.btn:hover{border-color:var(--ink);background:#fff}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#000}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sm{padding:6px 12px;font-size:13px}
+input[type=text]{font:inherit;font-size:14px;width:100%;padding:8px 10px;border:1px solid var(--rule2);border-radius:2px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px #16191c14}
+.mono{font-family:var(--mono)}
+
+/* cord ribbon */
+.rib{width:5px;flex:none;border-radius:2px 0 0 2px}
+.rib.root{background:var(--root)} .rib.lat{background:var(--lat)}
+.rib.post{background:var(--post)} .rib.med{background:var(--med)} .rib.cran{background:var(--cran)}
+.cdot{width:9px;height:9px;border-radius:50%;display:inline-block;vertical-align:0}
+.cdot.root{background:var(--root)} .cdot.lat{background:var(--lat)}
+.cdot.post{background:var(--post)} .cdot.med{background:var(--med)} .cdot.cran{background:var(--cran)}
+
+/* ---------- home ---------- */
+.hero{padding:44px 0 30px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 12px;max-width:15ch}
+.hero p{font-family:var(--ser);font-size:17px;color:var(--ink2);max-width:56ch;margin:0}
+.modegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px;margin-bottom:32px}
+.modecard{display:flex;text-align:left;background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:0;overflow:hidden}
+.modecard:hover{border-color:var(--ink)}
+.modecard .body{padding:16px 18px}
+.modecard .k{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:.08em}
+.modecard .t{font-size:17px;font-weight:500;margin:6px 0 4px;letter-spacing:-.01em}
+.modecard .d{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:32px}
+.stat{background:var(--panel);padding:14px 16px}
+.stat .l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.legend{border-top:1px solid var(--rule);padding-top:20px}
+.legend ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px}
+.legend li{font-size:13.5px;color:var(--ink2);display:flex;gap:9px;align-items:baseline}
+.legend b{color:var(--ink);font-weight:500}
+
+/* ---------- table mode ---------- */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);text-align:left;font-weight:400;padding:0 10px 8px;border-bottom:1px solid var(--rule2)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr.grp td{background:#eaede5;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2);padding:7px 10px;border-bottom:1px solid var(--rule2)}
+.mname{font-weight:500;font-size:14.5px;display:flex;gap:9px;align-items:stretch;min-height:34px}
+.mname span{padding-top:7px}
+.fb{font-size:12px;line-height:1.45;margin-top:5px;padding:5px 8px;border-radius:2px}
+.fb.ok{background:var(--okbg);color:var(--ok)} .fb.part{background:var(--partbg);color:var(--part)}
+.fb.miss{background:var(--missbg);color:var(--miss)}
+input.ok{border-color:var(--okline);background:#f6fbf7} input.part{border-color:var(--partline);background:#fefbf3}
+input.miss{border-color:var(--missline);background:#fdf7f6}
+.tactions{display:flex;gap:8px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
+.score{font-family:var(--mono);font-size:13px;color:var(--ink2);margin-left:auto}
+
+/* ---------- flashcard ---------- */
+.stage{max-width:640px;margin:0 auto}
+.fcard{display:flex;min-height:300px;margin-bottom:16px}
+.fcard .body{padding:26px 28px;flex:1}
+.fcard h3{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:8px 0 20px;line-height:1.05}
+.field{margin-bottom:15px}
+.field .l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+.field .v{font-size:16.5px;font-family:var(--ser)}
+.hidden-v{color:var(--ink3);font-style:italic;font-family:var(--ser)}
+.mnem{font-family:var(--ser);font-style:italic;font-size:15px;border-left:2px solid var(--rule2);padding-left:12px;color:var(--ink2);margin-top:18px}
+.navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prog{height:2px;background:var(--rule);margin-bottom:20px}
+.prog div{height:2px;background:var(--ink)}
+
+/* ---------- vignette ---------- */
+.vig{font-family:var(--ser);font-size:19px;line-height:1.55;margin:10px 0 22px;max-width:60ch}
+.opts{display:grid;gap:8px;max-width:640px}
+.opt{text-align:left;background:var(--panel);border:1px solid var(--rule2);border-radius:2px;padding:12px 15px;font-size:15px;display:flex;gap:11px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .kx{font-family:var(--mono);font-size:11px;color:var(--ink3);border:1px solid var(--rule2);border-radius:2px;width:19px;height:19px;display:grid;place-items:center;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.no{border-color:var(--miss);background:var(--missbg);color:var(--miss)}
+.expl{border-top:1px solid var(--rule);margin-top:20px;padding-top:14px;font-family:var(--ser);font-size:15.5px;color:var(--ink2);max-width:62ch;line-height:1.6}
+.expl b{color:var(--ink);font-weight:500;font-family:var(--disp)}
+
+/* ---------- nerve-first ---------- */
+.picks{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin-bottom:20px}
+.pick{background:var(--panel);border:1px solid var(--rule2);border-radius:999px;padding:7px 15px;font-size:14px}
+.pick:hover:not(:disabled){border-color:var(--ink)}
+.pick[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.pick.no{background:var(--missbg);border-color:var(--miss);color:var(--miss)}
+.pick.missed{border-style:dashed;border-color:var(--ok);color:var(--ok)}
+
+/* ---------- group mode ---------- */
+body.group{background:#111417;color:#f2f3ef}
+body.group header,body.group .filters{display:none}
+body.group .wrap{max-width:none;padding:0}
+.gstage{min-height:calc(100vh - 52px);display:flex;flex-direction:column;padding:38px 54px 26px}
+.gtop{display:flex;align-items:baseline;gap:14px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8b9298}
+.gmid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1400px;width:100%;margin:0 auto}
+.gq{font-family:var(--ser);font-size:clamp(28px,4.4vw,54px);line-height:1.25;margin:0 0 34px;max-width:24ch}
+.ga{border-left:6px solid;padding:4px 0 4px 24px}
+.ga .m{font-size:clamp(28px,4vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.ga .n{font-size:clamp(17px,2vw,26px);color:#b9c0c5;margin-top:8px}
+.ga .x{font-family:var(--ser);font-style:italic;font-size:clamp(15px,1.6vw,21px);color:#8b9298;margin-top:14px}
+.gbot{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:#6f767c;letter-spacing:.06em}
+.gbtn{background:none;border:1px solid #3a4147;color:#e6e8e4;border-radius:2px;padding:8px 15px;font-size:13px}
+.gbtn:hover{border-color:#8b9298}
+.gwait{color:#6f767c;font-family:var(--mono);font-size:clamp(14px,1.6vw,20px);letter-spacing:.06em}
+
+.empty{padding:40px 0;color:var(--ink2);font-family:var(--ser);font-size:16px}
+
+footer{border-top:1px solid var(--rule);margin-top:8px}
+.frow2{max-width:1060px;margin:0 auto;padding:18px 24px 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3)}
+body.group footer{border-top:1px solid #2a3036;margin-top:0}
+body.group .frow2{max-width:none;padding:14px 54px 18px;color:#5f666c}
+@media (max-width:640px){
+  .wrap{padding:0 16px 60px} .hbar,.frow{padding-left:16px;padding-right:16px}
+  .tbl thead{display:none}
+  .tbl td{display:block;border:none;padding:2px 0}
+  .tbl tr.mrow{display:block;border-bottom:1px solid var(--rule);padding:12px 0}
+  .gstage{padding:24px}
+  .frow2{padding-left:16px;padding-right:16px}
+  body.group .frow2{padding-left:24px;padding-right:24px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .modecard,.chip,.opt,.pick{transition:border-color .12s ease,background .12s ease}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <h1 class="brand">Upper extremity <em>— muscle table</em></h1>
+    <span class="count" id="hcount"></span>
+    <nav class="modes" id="modes" aria-label="Study modes">
+      <button data-m="home" aria-current="true">Home</button>
+      <button data-m="table">Table</button>
+      <button data-m="card">Flashcards</button>
+      <button data-m="vig">Vignettes</button>
+      <button data-m="nerve">Nerve-first</button>
+      <button data-m="group">Group</button>
+    </nav>
+  </div>
+</header>
+<div class="filters" id="filters">
+  <div class="frow">
+    <span class="flabel">Region</span>
+    <span id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+    <button class="btn sm" id="reset" style="margin-left:auto">Reset progress</button>
+  </div>
+</div>
+<main class="wrap" id="main"></main>
+<footer><div class="frow2">&copy; Dhruv Sitapara 2026</div></footer>
+
+<script>
+/* ============ DATA ============ */
+var CORD={root:{k:'root',label:'Root / pre-divisional branch'},lat:{k:'lat',label:'Lateral cord'},post:{k:'post',label:'Posterior cord'},med:{k:'med',label:'Medial cord'},cran:{k:'cran',label:'Cranial nerve XI'}};
+
+var M=[
+{id:'serratus',name:'Serratus anterior',reg:['scapula'],
+ action:'Protraction, lateral rotation',
+ acts:[['protraction'],['lateral','rotation']],
+ nerve:'Long thoracic nerve',roots:'C5, C6, C7',cord:'root',
+ nkeys:['long thoracic'],
+ mnem:'Long thoracic — winged scapula.',
+ vig:'A boxer develops scapular winging after chest wall surgery. Which nerve was injured?',
+ ask:'nerve',opts:['Dorsal scapular','Long thoracic','Spinal accessory','Thoracodorsal'],ci:1,
+ expl:'Serratus anterior protracts the scapula and holds its medial border against the chest wall. Lose the long thoracic nerve and the border lifts off.'},
+
+{id:'trapezius',name:'Trapezius',reg:['scapula'],
+ action:'Elevation, depression, retraction, lateral rotation',
+ acts:[['elevation'],['depression'],['retraction'],['lateral','rotation']],
+ nerve:'Spinal accessory nerve (CN XI)',roots:'CN XI',cord:'cran',
+ nkeys:['spinal accessory','accessory','cn xi','cn 11','eleventh cranial'],
+ mnem:'The shoulder-shrug muscle.',
+ vig:'A patient cannot shrug the shoulder after a posterior triangle neck dissection. Which muscle is denervated?',
+ ask:'muscle',opts:['Levator scapulae','Rhomboid major','Trapezius','Deltoid'],ci:2,
+ expl:'CN XI runs superficially through the posterior triangle, which is why neck surgery and lymph node biopsies put it at risk.'},
+
+{id:'rhomboids',name:'Rhomboid major & minor',reg:['scapula'],
+ action:'Medial rotation, retraction',
+ acts:[['medial','rotation'],['retraction']],
+ nerve:'Dorsal scapular nerve',roots:'C5',cord:'root',
+ nkeys:['dorsal scapular'],
+ mnem:'Rhomboid = retraction.',
+ vig:'A patient has weakness retracting the scapula after a fall onto the shoulder. Which nerve is likely involved?',
+ ask:'nerve',opts:['Long thoracic','Suprascapular','Dorsal scapular','Spinal accessory'],ci:2,
+ expl:'Both rhomboids retract and downwardly (medially) rotate the scapula, and both run on the dorsal scapular nerve off C5.'},
+
+{id:'levator',name:'Levator scapulae',reg:['scapula'],
+ action:'Elevation, medial rotation',
+ acts:[['elevation'],['medial','rotation']],
+ nerve:'Dorsal scapular nerve',roots:'C5',cord:'root',
+ nkeys:['dorsal scapular'],
+ mnem:'It lifts your scapula — the hint is in the name.',
+ vig:'After a whiplash injury a patient has difficulty elevating and downwardly rotating the scapula. Which muscle is injured?',
+ ask:'muscle',opts:['Levator scapulae','Rhomboid minor','Serratus anterior','Trapezius'],ci:0,
+ expl:'Levator scapulae shares the dorsal scapular nerve with the rhomboids, so the two often go together.'},
+
+{id:'pecminor',name:'Pectoralis minor',reg:['scapula'],
+ action:'Depression',
+ acts:[['depression']],
+ nerve:'Medial pectoral nerve',roots:'C8, T1',cord:'med',
+ nkeys:['medial pectoral','pectoral'],ngroup:'pectoral',nlabel:'Pectoral nerves (lateral and medial)',
+ mnem:'Sits deep to pectoralis major.',
+ vig:'Tightness in a muscle deep to pectoralis major compresses the axillary vessels against the coracoid. Which muscle causes this form of thoracic outlet syndrome?',
+ ask:'muscle',opts:['Subclavius','Pectoralis minor','Scalenus medius','Pectoralis major'],ci:1,
+ expl:'The neurovascular bundle passes beneath pectoralis minor as it crosses to the coracoid process.'},
+
+{id:'lats',name:'Latissimus dorsi',reg:['scapula','shoulder'],
+ action:'Depression of scapula, extension, medial rotation, adduction',
+ acts:[['depression'],['extension'],['medial','rotation'],['adduction']],
+ nerve:'Thoracodorsal nerve',roots:'C6, C7, C8',cord:'post',
+ nkeys:['thoracodorsal'],
+ mnem:'The swimmer\u2019s muscle.',
+ vig:'A rock climber cannot perform pull-ups after axillary surgery. Which muscle is affected?',
+ ask:'muscle',opts:['Teres major','Latissimus dorsi','Pectoralis major','Trapezius'],ci:1,
+ expl:'Thoracodorsal nerve, posterior cord. Adduction, extension and medial rotation together are exactly the pull-up motion.'},
+
+{id:'pecmajor',name:'Pectoralis major',reg:['shoulder'],
+ action:'Medial rotation, flexion, adduction',
+ acts:[['medial','rotation'],['flexion'],['adduction']],
+ nerve:'Lateral and medial pectoral nerves',roots:'C5-C7 (lateral), C8-T1 (medial)',cord:'lat',
+ nkeys:['pectoral'],ngroup:'pectoral',nlabel:'Pectoral nerves (lateral and medial)',
+ mnem:'The bench-press muscle.',
+ vig:'A patient cannot adduct or internally rotate the shoulder after a penetrating anterior chest wound. Which muscle is injured?',
+ ask:'muscle',opts:['Supraspinatus','Deltoid','Pectoralis major','Infraspinatus'],ci:2,
+ expl:'Dual innervation: lateral pectoral off the lateral cord and medial pectoral off the medial cord. Either name counts here.'},
+
+{id:'infra',name:'Infraspinatus',reg:['shoulder'],sits:true,
+ action:'Lateral rotation',
+ acts:[['lateral','rotation']],
+ nerve:'Suprascapular nerve',roots:'C5, C6',cord:'root',
+ nkeys:['suprascapular'],
+ mnem:'S I T S — rotator cuff.',
+ oi:'Infraspinous fossa of scapula \u2192 greater tubercle of humerus',
+ vig:'A pitcher has weakness of external rotation at the shoulder with normal abduction beyond 15\u00b0. Which muscle is involved?',
+ ask:'muscle',opts:['Subscapularis','Infraspinatus','Teres major','Supraspinatus'],ci:1,
+ expl:'Suprascapular nerve passes through the suprascapular notch and supplies both supraspinatus and infraspinatus.'},
+
+{id:'subscap',name:'Subscapularis',reg:['shoulder'],sits:true,
+ action:'Medial rotation',
+ acts:[['medial','rotation']],
+ nerve:'Upper and lower subscapular nerves',roots:'C5, C6',cord:'post',
+ nkeys:['subscapular'],
+ mnem:'S I T S — the only cuff muscle on the anterior scapula.',
+ oi:'Subscapular fossa (anterior scapula) \u2192 lesser tubercle of humerus',
+ vig:'A patient has weak internal rotation of the shoulder after an anterior glenohumeral dislocation. Which muscle is torn?',
+ ask:'muscle',opts:['Teres minor','Infraspinatus','Subscapularis','Supraspinatus'],ci:2,
+ expl:'The only rotator cuff muscle inserting on the lesser tubercle, and the only medial rotator of the four.'},
+
+{id:'teresminor',name:'Teres minor',reg:['shoulder'],sits:true,
+ action:'Lateral rotation',
+ acts:[['lateral','rotation']],
+ nerve:'Axillary nerve',roots:'C5, C6',cord:'post',
+ nkeys:['axillary'],
+ mnem:'S I T S — the cuff muscle on the axillary nerve.',
+ oi:'Lateral border of scapula \u2192 greater tubercle of humerus',
+ vig:'A surgical neck fracture of the humerus injures the axillary nerve. Which combination of movements is lost?',
+ ask:'motion',opts:['Abduction and lateral rotation','Adduction and medial rotation','Flexion and supination','Retraction and elevation'],ci:0,
+ expl:'The axillary nerve supplies deltoid (abduction) and teres minor (lateral rotation), so both go together.'},
+
+{id:'teresmajor',name:'Teres major',reg:['shoulder'],
+ action:'Extension, medial rotation, adduction',
+ acts:[['extension'],['medial','rotation'],['adduction']],
+ nerve:'Lower subscapular nerve',roots:'C5, C6',cord:'post',
+ nkeys:['subscapular'],
+ mnem:'Not a rotator cuff muscle — despite the name.',
+ vig:'Which muscle extends and medially rotates the humerus, sits alongside the cuff, but is not part of the rotator cuff?',
+ ask:'muscle',opts:['Teres minor','Teres major','Infraspinatus','Supraspinatus'],ci:1,
+ expl:'Teres minor is cuff and laterally rotates; teres major is not cuff and medially rotates. The pair is a classic test item.'},
+
+{id:'supra',name:'Supraspinatus',reg:['shoulder'],sits:true,
+ action:'Abduction',
+ acts:[['abduction']],
+ nerve:'Suprascapular nerve',roots:'C5',cord:'root',
+ nkeys:['suprascapular'],
+ mnem:'S I T S — initiates the first 15\u00b0 of abduction.',
+ oi:'Supraspinous fossa of scapula \u2192 greater tubercle of humerus',
+ vig:'A patient has pain and weakness raising the arm, worst in the first 15\u00b0 of abduction. Which muscle is injured?',
+ ask:'muscle',opts:['Deltoid','Trapezius','Supraspinatus','Infraspinatus'],ci:2,
+ expl:'Supraspinatus initiates abduction; deltoid takes over past roughly 15\u00b0. That split is the point of the question.'},
+
+{id:'coraco',name:'Coracobrachialis',reg:['shoulder'],
+ action:'Flexion, adduction',
+ acts:[['flexion'],['adduction']],
+ nerve:'Musculocutaneous nerve',roots:'C5, C6',cord:'lat',
+ nkeys:['musculocutaneous'],
+ mnem:'The coracoid muscle — pierced by its own nerve.',
+ vig:'A patient has weak shoulder flexion and adduction with fully preserved abduction. Which muscle is involved?',
+ ask:'muscle',opts:['Coracobrachialis','Deltoid','Supraspinatus','Teres major'],ci:0,
+ expl:'The musculocutaneous nerve pierces coracobrachialis on its way into the anterior arm.'},
+
+{id:'deltoid',name:'Deltoid',reg:['shoulder'],
+ action:'Flexion, extension, abduction',
+ acts:[['flexion'],['extension'],['abduction']],
+ nerve:'Axillary nerve',roots:'C5, C6',cord:'post',
+ nkeys:['axillary'],
+ mnem:'Site of IM injections — and of the regimental badge patch of numbness.',
+ vig:'After a surgical neck fracture, a patient cannot abduct the arm past 15\u00b0 and has numbness over the lateral shoulder. Which nerve is injured?',
+ ask:'nerve',opts:['Suprascapular','Radial','Axillary','Musculocutaneous'],ci:2,
+ expl:'The axillary nerve wraps the surgical neck of the humerus, so motor loss and the badge-patch sensory loss travel together.'},
+
+{id:'triceps',name:'Triceps brachii',reg:['shoulder','elbow'],
+ action:'Extension, adduction',
+ acts:[['extension'],['adduction']],
+ nerve:'Radial nerve',roots:'C6, C7, C8',cord:'post',
+ nkeys:['radial'],
+ mnem:'Triceps extend the elbow.',
+ vig:'A mid-shaft humeral fracture is followed by weak elbow extension and wrist drop. Which nerve is injured?',
+ ask:'nerve',opts:['Radial','Ulnar','Median','Musculocutaneous'],ci:0,
+ expl:'The radial nerve runs in the spiral groove against the humeral shaft, which is why mid-shaft fractures target it.'},
+
+{id:'biceps',name:'Biceps brachii',reg:['shoulder','elbow','radioulnar'],
+ action:'Flexion, supination',
+ acts:[['flexion'],['supination']],
+ nerve:'Musculocutaneous nerve',roots:'C5, C6, C7',cord:'lat',
+ nkeys:['musculocutaneous'],
+ mnem:'The arm-wrestling muscle — flex and supinate.',
+ vig:'A patient has difficulty supinating the forearm when the elbow is flexed, plus weak elbow flexion. Which nerve is injured?',
+ ask:'nerve',opts:['Radial','Musculocutaneous','Median','Axillary'],ci:1,
+ expl:'Supinator (radial) can still supinate an extended elbow, so isolated weakness with the elbow flexed points at biceps.'},
+
+{id:'brachialis',name:'Brachialis',reg:['elbow'],
+ action:'Flexion',
+ acts:[['flexion']],
+ nerve:'Musculocutaneous nerve',roots:'C5, C6, C7',cord:'lat',
+ nkeys:['musculocutaneous'],
+ mnem:'The workhorse flexor of the elbow.',
+ vig:'Elbow flexion remains weak even when the forearm is held pronated. Which muscle is affected?',
+ ask:'muscle',opts:['Biceps brachii','Brachioradialis','Brachialis','Supinator'],ci:2,
+ expl:'Pronating takes biceps out of the movement, isolating brachialis as the prime flexor.'},
+
+{id:'brachiorad',name:'Brachioradialis',reg:['elbow'],
+ action:'Flexion',
+ acts:[['flexion']],
+ nerve:'Radial nerve',roots:'C5, C6',cord:'post',
+ nkeys:['radial'],
+ mnem:'The beer-stein muscle — flexes with the thumb up.',
+ vig:'A patient generates the strongest elbow flexion with the forearm in a neutral, thumb-up handshake grip. Which muscle is doing the work?',
+ ask:'muscle',opts:['Brachioradialis','Brachialis','Biceps brachii','Pronator teres'],ci:0,
+ expl:'A radial-innervated flexor, which makes it the odd one out among the elbow flexors.'},
+
+{id:'anconeus',name:'Anconeus',reg:['elbow'],
+ action:'Extension',
+ acts:[['extension']],
+ nerve:'Radial nerve',roots:'C7, C8',cord:'post',
+ nkeys:['radial'],
+ mnem:'Assists the triceps.',
+ vig:'After an olecranon injury a patient has only minor residual weakness of elbow extension. Which muscle is involved?',
+ ask:'muscle',opts:['Triceps brachii','Anconeus','Supinator','Brachialis'],ci:1,
+ expl:'Anconeus only assists extension, so isolated loss is mild — which is the tell.'},
+
+{id:'supinator',name:'Supinator',reg:['radioulnar'],
+ action:'Supination',
+ acts:[['supination']],
+ nerve:'Radial nerve (posterior interosseous)',roots:'C6, C7',cord:'post',
+ nkeys:['radial','posterior interosseous','pin'],
+ mnem:'The soup-spoon motion.',
+ vig:'A patient has trouble turning doorknobs after a radial head resection. Which nerve is injured?',
+ ask:'nerve',opts:['Median','Radial (posterior interosseous)','Ulnar','Musculocutaneous'],ci:1,
+ expl:'The posterior interosseous branch wraps the radial neck through the supinator, so radial head surgery endangers it.'},
+
+{id:'pronquad',name:'Pronator quadratus',reg:['radioulnar'],
+ action:'Pronation',
+ acts:[['pronation']],
+ nerve:'Median nerve (anterior interosseous)',roots:'C8, T1',cord:'med',
+ nkeys:['median','anterior interosseous','ain'],
+ mnem:'The deepest pronator, right above the wrist.',
+ vig:'A deep laceration just proximal to the wrist leaves a patient unable to pronate the forearm. Which muscle is cut?',
+ ask:'muscle',opts:['Pronator teres','Supinator','Pronator quadratus','Brachioradialis'],ci:2,
+ expl:'Pronator quadratus lies deep in the distal forearm on the anterior interosseous branch of the median nerve.'},
+
+{id:'pronteres',name:'Pronator teres',reg:['radioulnar'],
+ action:'Pronation',
+ acts:[['pronation']],
+ nerve:'Median nerve',roots:'C6, C7',cord:'med',
+ nkeys:['median'],
+ mnem:'Palm down — pour a cup of tea.',
+ vig:'Median nerve compression at the elbow produces weak pronation and forearm pain. Which muscle is both a compressor and a casualty?',
+ ask:'muscle',opts:['Pronator teres','Pronator quadratus','Supinator','Flexor carpi radialis'],ci:0,
+ expl:'The median nerve passes between the two heads of pronator teres — the muscle traps the nerve that supplies it.'}
+];
+
+var REG=[{k:'all',n:'All'},{k:'scapula',n:'Scapula'},{k:'shoulder',n:'Shoulder'},{k:'elbow',n:'Elbow'},{k:'radioulnar',n:'Radioulnar'},{k:'sits',n:'SITS'}];
+
+/* ============ STORAGE ============ */
+var KEY='uemt-progress-v1';
+var store=(function(){
+  var mem={};
+  var ls=null;
+  try{window.localStorage.setItem('__t','1');window.localStorage.removeItem('__t');ls=window.localStorage}catch(e){}
+  var ws=(typeof window!=='undefined'&&window.storage&&typeof window.storage.get==='function')?window.storage:null;
+  return{
+    load:function(cb){
+      if(ws){ws.get(KEY).then(function(r){try{cb(r&&r.value?JSON.parse(r.value):{})}catch(e){cb({})}}).catch(function(){cb(ls?parse(ls.getItem(KEY)):{})});return}
+      cb(ls?parse(ls.getItem(KEY)):(mem[KEY]||{}));
+    },
+    save:function(v){
+      var s=JSON.stringify(v);
+      if(ws){try{ws.set(KEY,s)}catch(e){}}
+      if(ls){try{ls.setItem(KEY,s)}catch(e){}}
+      mem[KEY]=v;
+    },
+    clear:function(){
+      if(ws){try{ws.delete(KEY)}catch(e){}}
+      if(ls){try{ls.removeItem(KEY)}catch(e){}}
+      mem[KEY]={};
+    }
+  };
+  function parse(s){try{return s?JSON.parse(s):{}}catch(e){return{}}}
+})();
+
+var P={};
+function pget(id){if(!P[id])P[id]={a:0,c:0,s:0};return P[id]}
+function record(id,good){var p=pget(id);p.a++;if(good){p.c++;p.s++}else{p.s=0}store.save(P)}
+function mastered(id){return (P[id]&&P[id].s>=2)}
+function shaky(id){var p=P[id];return !!(p&&p.a>0&&p.s<2)}
+
+/* ============ GRADING ============ */
+function norm(s){
+  s=(s||'').toLowerCase();
+  s=s.replace(/[\u2019']/g,'').replace(/[^a-z0-9\s,;/+&-]/g,' ');
+  s=s.replace(/\babduct(s|ing|ed)?\b/g,'abduction')
+     .replace(/\badduct(s|ing|ed)?\b/g,'adduction')
+     .replace(/\bflex(es|ing|ed)?\b/g,'flexion')
+     .replace(/\bextend(s|ing|ed)?\b/g,'extension')
+     .replace(/\brotat(e|es|ing|ed)\b/g,'rotation')
+     .replace(/\bsupinat(e|es|ing|ed)\b/g,'supination')
+     .replace(/\bpronat(e|es|ing|ed)\b/g,'pronation')
+     .replace(/\belevat(e|es|ing|ed)\b/g,'elevation')
+     .replace(/\bdepress(es|ing|ed)?\b/g,'depression')
+     .replace(/\bprotract(s|ing|ed)?\b/g,'protraction')
+     .replace(/\bretract(s|ing|ed)?\b/g,'retraction')
+     .replace(/\b(internal|internally|inward|inwards|medially)\b/g,'medial')
+     .replace(/\b(external|externally|outward|outwards|laterally|upward|upwards)\b/g,'lateral')
+     .replace(/\bdownward(s)?\b/g,'medial')
+     .replace(/\s+/g,' ').trim();
+  return s;
+}
+function segs(s){return norm(s).split(/[,;/+]|\band\b|\bplus\b/).map(function(x){return x.trim()}).filter(Boolean)}
+function hasAll(hay,words){for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])<0)return false}return true}
+
+function gradeActions(input,keys){
+  if(!norm(input))return{state:'miss',got:0,total:keys.length,missing:keys.map(join)};
+  var sg=segs(input),full=norm(input),got=0,missing=[];
+  for(var i=0;i<keys.length;i++){
+    var hit=false;
+    for(var j=0;j<sg.length;j++){if(hasAll(sg[j],keys[i])){hit=true;break}}
+    if(!hit&&hasAll(full,keys[i]))hit=true;
+    if(hit)got++;else missing.push(join(keys[i]));
+  }
+  return{state:got===keys.length?'ok':(got>0?'part':'miss'),got:got,total:keys.length,missing:missing};
+  function join(k){return k.join(' ')}
+}
+function gradeNerve(input,nkeys){
+  var s=norm(input);
+  if(!s)return'miss';
+  s=s.replace(/\bcn xi\b|\bcn 11\b|\bcranial nerve xi\b/g,'spinal accessory');
+  for(var i=0;i<nkeys.length;i++){
+    var k=norm(nkeys[i]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if(new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(s))return'ok';
+  }
+  return'miss';
+}
+
+/* ============ STATE ============ */
+var S={mode:'home',reg:'all',idx:0,revealed:false,gi:0,greveal:false};
+var $=function(s,r){return (r||document).querySelector(s)};
+var main=$('#main');
+
+function pool(){
+  if(S.reg==='all')return M.slice();
+  if(S.reg==='sits')return M.filter(function(m){return m.sits});
+  return M.filter(function(m){return m.reg.indexOf(S.reg)>=0});
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function chips(){
+  var h='';
+  REG.forEach(function(r){
+    var n=r.k==='all'?M.length:(r.k==='sits'?M.filter(function(m){return m.sits}).length:M.filter(function(m){return m.reg.indexOf(r.k)>=0}).length);
+    h+='<button class="chip" data-r="'+r.k+'" aria-pressed="'+(S.reg===r.k)+'">'+r.n+'<span class="n">'+n+'</span></button>';
+  });
+  $('#chips').innerHTML=h;
+  $('#hcount').textContent=pool().length+' muscles';
+}
+
+function setMode(m){
+  S.mode=m;S.idx=0;S.revealed=false;S.gi=0;S.greveal=false;
+  Array.prototype.forEach.call(document.querySelectorAll('#modes button'),function(b){b.setAttribute('aria-current',b.dataset.m===m?'true':'false')});
+  document.body.classList.toggle('group',m==='group');
+  render();window.scrollTo(0,0);
+}
+
+/* ============ RENDER ============ */
+function render(){
+  var p=pool();
+  if(!p.length&&S.mode!=='home'){main.innerHTML='<p class="empty">No muscles in this region. Pick another filter.</p>';return}
+  if(S.mode==='home')return home();
+  if(S.mode==='table')return table(p);
+  if(S.mode==='card')return card(p);
+  if(S.mode==='vig')return vig(p);
+  if(S.mode==='nerve')return nerve();
+  if(S.mode==='group')return group(p);
+}
+
+function home(){
+  var mast=M.filter(function(m){return mastered(m.id)}).length;
+  var shk=M.filter(function(m){return shaky(m.id)}).length;
+  var att=0,cor=0;M.forEach(function(m){var p=P[m.id];if(p){att+=p.a;cor+=p.c}});
+  var acc=att?Math.round(cor/att*100):0;
+  var modes=[
+    ['table','01','Fill the table','Type the action and nerve for every muscle in the region. Partial credit on multi-action muscles.'],
+    ['card','02','Flashcards','One muscle at a time. Reveal, then mark whether you had it.'],
+    ['vig','03','Case vignettes','Board-style stems. Four options, explanation after every answer.'],
+    ['nerve','04','Nerve-first','Given a nerve, select every muscle it supplies. No partial credit here.']
+  ];
+  var h='<section class="hero"><h1>Every muscle, its action, and the nerve that runs it.</h1>'+
+   '<p>Twenty-two muscles from the scapula to the radioulnar joint. Color marks where each nerve leaves the brachial plexus, so cord of origin sticks without being memorized separately.</p></section>';
+  h+='<div class="modegrid">';
+  modes.forEach(function(m){h+='<button class="modecard" data-go="'+m[0]+'"><span class="rib post" style="background:var(--ink)"></span><span class="body"><span class="k">'+m[1]+'</span><span class="t" style="display:block">'+m[2]+'</span><span class="d" style="display:block">'+m[3]+'</span></span></button>'});
+  h+='</div>';
+  h+='<div class="stats"><div class="stat"><div class="l">Mastered</div><div class="v">'+mast+'<span style="font-size:16px;color:var(--ink3)">/'+M.length+'</span></div></div>'+
+     '<div class="stat"><div class="l">Needs work</div><div class="v">'+shk+'</div></div>'+
+     '<div class="stat"><div class="l">Accuracy</div><div class="v">'+acc+'%</div></div>'+
+     '<div class="stat"><div class="l">Answers logged</div><div class="v">'+att+'</div></div></div>';
+  h+='<div class="legend"><p class="eyebrow">Where the nerve comes off</p><ul>'+
+     li('root','Root / pre-divisional','long thoracic, dorsal scapular, suprascapular')+
+     li('cran','Cranial nerve XI','spinal accessory')+
+     li('lat','Lateral cord','musculocutaneous, lateral pectoral')+
+     li('post','Posterior cord','axillary, radial, thoracodorsal, subscapulars')+
+     li('med','Medial cord','medial pectoral, median')+
+     '</ul><p style="font-size:13px;color:var(--ink3);margin-top:14px">Median nerve takes contributions from both the medial and lateral cords; it is filed under medial here.</p></div>';
+  main.innerHTML=h;
+  function li(k,name,list){return '<li><span class="cdot '+k+'"></span><span><b>'+name+'</b><br>'+list+'</span></li>'}
+}
+
+function table(p){
+  var groups={},order=[];
+  p.forEach(function(m){var g=m.reg[0];if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(m)});
+  var h='<p class="eyebrow">Mode 01</p><h2>Fill the table</h2><p class="sub">Nerve name only \u2014 root levels are never required. Multi-action muscles give partial credit.</p>';
+  h+='<table class="tbl"><thead><tr><th style="width:26%">Muscle</th><th style="width:37%">Action</th><th style="width:37%">Nerve</th></tr></thead><tbody>';
+  order.forEach(function(g){
+    h+='<tr class="grp"><td colspan="3">'+g+'</td></tr>';
+    groups[g].forEach(function(m){
+      h+='<tr class="mrow" data-id="'+m.id+'">'+
+        '<td><div class="mname"><span class="rib '+m.cord+'"></span><span>'+esc(m.name)+(mastered(m.id)?' <span class="mono" style="font-size:10px;color:var(--ok)">\u2713</span>':'')+'</span></div></td>'+
+        '<td><input type="text" data-f="act" placeholder="action'+(m.acts.length>1?'s ('+m.acts.length+')':'')+'" aria-label="Action of '+esc(m.name)+'"/><div class="fbslot"></div></td>'+
+        '<td><input type="text" data-f="nrv" placeholder="nerve" aria-label="Nerve of '+esc(m.name)+'"/><div class="fbslot2"></div></td></tr>';
+    });
+  });
+  h+='</tbody></table><div class="tactions"><button class="btn solid" id="check">Check answers</button><button class="btn" id="hintall">Show mnemonics</button><button class="btn" id="clear">Clear</button><span class="score" id="tscore"></span></div>';
+  main.innerHTML=h;
+
+  $('#check').onclick=function(){
+    var pts=0,tot=0;
+    p.forEach(function(m){
+      var row=main.querySelector('tr[data-id="'+m.id+'"]');
+      var ai=row.querySelector('[data-f=act]'),ni=row.querySelector('[data-f=nrv]');
+      var ag=gradeActions(ai.value,m.acts),ng=gradeNerve(ni.value,m.nkeys);
+      ai.className=ag.state;ni.className=ng==='ok'?'ok':'miss';
+      var af=$('.fbslot',row),nf=$('.fbslot2',row);
+      af.innerHTML='<div class="fb '+ag.state+'">'+
+        (ag.state==='ok'?'\u2713 '+esc(m.action):
+         ag.state==='part'?ag.got+' of '+ag.total+' \u2014 also: '+esc(ag.missing.join(', ')):
+         '\u2717 '+esc(m.action))+'</div>';
+      nf.innerHTML='<div class="fb '+(ng==='ok'?'ok':'miss')+'">'+(ng==='ok'?'\u2713 ':'\u2717 ')+esc(m.nerve)+' <span class="mono" style="opacity:.7">'+esc(m.roots)+'</span></div>';
+      tot+=m.acts.length+1;pts+=ag.got+(ng==='ok'?1:0);
+      record(m.id,ag.state==='ok'&&ng==='ok');
+    });
+    $('#tscore').textContent=pts+' / '+tot+' fields correct';
+  };
+  $('#hintall').onclick=function(){
+    p.forEach(function(m){
+      var row=main.querySelector('tr[data-id="'+m.id+'"]');
+      if(!$('.hintline',row)){
+        var d=document.createElement('div');d.className='fb part hintline';d.style.background='transparent';d.style.color='var(--ink3)';d.style.fontStyle='italic';d.style.padding='4px 0';d.textContent=m.mnem;
+        $('.mname',row).parentNode.appendChild(d);
+      }
+    });
+  };
+  $('#clear').onclick=function(){table(p)};
+}
+
+function card(p){
+  var m=p[S.idx%p.length];
+  var h='<div class="stage"><div class="prog"><div style="width:'+Math.round((S.idx+1)/p.length*100)+'%"></div></div>';
+  h+='<div class="card fcard"><span class="rib '+m.cord+'" style="border-radius:0"></span><div class="body">';
+  h+='<p class="eyebrow">'+(S.idx+1)+' / '+p.length+' \u00b7 '+m.reg.join(', ')+(mastered(m.id)?' \u00b7 mastered':'')+'</p>';
+  h+='<h3>'+esc(m.name)+'</h3>';
+  h+=fld('Action',S.revealed?esc(m.action):'hidden');
+  h+=fld('Nerve',S.revealed?esc(m.nerve)+' <span class="mono" style="font-size:13px;color:var(--ink3)">'+esc(m.roots)+'</span>':'hidden');
+  if(m.oi)h+=fld('Origin \u2192 insertion',S.revealed?esc(m.oi):'hidden');
+  h+=fld('Cord',S.revealed?'<span class="cdot '+m.cord+'"></span> '+CORD[m.cord].label:'hidden');
+  if(S.revealed)h+='<div class="mnem">'+esc(m.mnem)+'</div>';
+  h+='</div></div>';
+  h+='<div class="navrow">';
+  if(!S.revealed){h+='<button class="btn solid" id="rev">Reveal</button><button class="btn" id="hint">Mnemonic</button>';}
+  else{h+='<button class="btn" id="no">Missed it</button><button class="btn solid" id="yes">Got it</button>';}
+  h+='<button class="btn sm" id="prev" style="margin-left:auto">\u2190</button><button class="btn sm" id="next">\u2192</button></div>';
+  h+='<p style="font-size:12.5px;color:var(--ink3);margin-top:14px">Space reveals \u00b7 arrows move \u00b7 J and K grade</p></div>';
+  main.innerHTML=h;
+  if($('#rev'))$('#rev').onclick=function(){S.revealed=true;card(p)};
+  if($('#hint'))$('#hint').onclick=function(){var b=$('.fcard .body');var d=document.createElement('div');d.className='mnem';d.textContent=m.mnem;b.appendChild(d);this.disabled=true};
+  if($('#yes'))$('#yes').onclick=function(){record(m.id,true);adv(1)};
+  if($('#no'))$('#no').onclick=function(){record(m.id,false);adv(1)};
+  $('#prev').onclick=function(){adv(-1)};$('#next').onclick=function(){adv(1)};
+  function adv(d){S.idx=(S.idx+d+p.length)%p.length;S.revealed=false;card(p)}
+  function fld(l,v){return '<div class="field"><div class="l">'+l+'</div><div class="v'+(v==='hidden'?' hidden-v':'')+'">'+(v==='hidden'?'hidden':v)+'</div></div>'}
+}
+
+function vig(p){
+  var m=p[S.idx%p.length];
+  var h='<div class="prog" style="max-width:660px"><div style="width:'+Math.round((S.idx+1)/p.length*100)+'%"></div></div>';
+  h+='<p class="eyebrow">Vignette '+(S.idx+1)+' of '+p.length+'</p>';
+  h+='<p class="vig">'+esc(m.vig)+'</p><div class="opts">';
+  m.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'"><span class="kx">'+String.fromCharCode(65+i)+'</span>'+esc(o)+'</button>'});
+  h+='</div><div id="after"></div>';
+  main.innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+    b.onclick=function(){
+      var i=+b.dataset.i,good=i===m.ci;
+      Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(+x.dataset.i===m.ci)x.className='opt ok';
+        else if(+x.dataset.i===i)x.className='opt no';
+      });
+      record(m.id,good);
+      $('#after').innerHTML='<div class="expl"><b>'+esc(m.name)+'</b> \u2014 '+esc(m.action)+'. '+esc(m.nerve)+' <span class="mono" style="font-size:13px">'+esc(m.roots)+'</span>.<br>'+esc(m.expl)+'</div>'+
+        '<div class="navrow" style="margin-top:18px"><button class="btn solid" id="nx">Next vignette</button><button class="btn" id="pv">Back</button></div>';
+      $('#nx').onclick=function(){S.idx=(S.idx+1)%p.length;vig(p)};
+      $('#pv').onclick=function(){S.idx=(S.idx-1+p.length)%p.length;vig(p)};
+    };
+  });
+}
+
+var NERVES=(function(){
+  var g={};
+  M.forEach(function(m){
+    var k=m.ngroup||m.nkeys[0];
+    var lab=m.nlabel||m.nerve.replace(/\s*\(.*?\)/,'');
+    if(!g[k])g[k]={label:lab,cord:m.cord,ms:[]};
+    g[k].ms.push(m.id);
+  });
+  return Object.keys(g).map(function(k){return{key:k,label:g[k].label,cord:g[k].cord,ms:g[k].ms}});
+})();
+
+function nerve(){
+  var n=NERVES[S.idx%NERVES.length];
+  var correct=n.ms.slice();
+  var others=M.filter(function(m){return correct.indexOf(m.id)<0});
+  var picked=[];var seed=S.idx*7+3;
+  var shuffled=others.slice().sort(function(a,b){return hash(a.id+seed)-hash(b.id+seed)});
+  picked=shuffled.slice(0,Math.max(4,8-correct.length));
+  var all=correct.map(byId).concat(picked).sort(function(a,b){return hash(a.id+seed*2)-hash(b.id+seed*2)});
+  if(!S.sel)S.sel={};
+  var h='<p class="eyebrow">Nerve '+(S.idx+1)+' of '+NERVES.length+'</p>';
+  h+='<h2><span class="cdot '+n.cord+'" style="width:12px;height:12px"></span> '+esc(n.label)+'</h2>';
+  h+='<p class="sub">Select every muscle it supplies. '+correct.length+' correct '+(correct.length===1?'answer':'answers')+' \u00b7 '+CORD[n.cord].label.toLowerCase()+'.</p>';
+  h+='<div class="picks">';
+  all.forEach(function(m){h+='<button class="pick" data-id="'+m.id+'" aria-pressed="'+(!!S.sel[m.id])+'">'+esc(m.name)+'</button>'});
+  h+='</div><div class="navrow"><button class="btn solid" id="sub">Check</button><button class="btn" id="skip">Next nerve</button></div><div id="after"></div>';
+  main.innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('.pick'),function(b){
+    b.onclick=function(){S.sel[b.dataset.id]=!S.sel[b.dataset.id];b.setAttribute('aria-pressed',!!S.sel[b.dataset.id])};
+  });
+  $('#sub').onclick=function(){
+    var wrong=0,got=0;
+    Array.prototype.forEach.call(document.querySelectorAll('.pick'),function(b){
+      var id=b.dataset.id,isC=correct.indexOf(id)>=0,sel=!!S.sel[id];
+      b.disabled=true;
+      if(isC&&sel){b.className='pick ok';got++}
+      else if(!isC&&sel){b.className='pick no';wrong++}
+      else if(isC&&!sel){b.className='pick missed'}
+    });
+    var perfect=got===correct.length&&wrong===0;
+    correct.forEach(function(id){record(id,perfect)});
+    $('#after').innerHTML='<div class="expl">'+(perfect?'<b>Correct.</b> ':'<b>'+got+' of '+correct.length+'.</b> ')+
+      correct.map(function(id){var m=byId(id);return m.name+' ('+m.action.toLowerCase()+')'}).join('; ')+'.'+
+      (wrong?' Red picks belong to another nerve.':'')+'</div>'+
+      '<div class="navrow" style="margin-top:16px"><button class="btn solid" id="nx2">Next nerve</button></div>';
+    $('#nx2').onclick=nextN;
+  };
+  $('#skip').onclick=nextN;
+  function nextN(){S.idx=(S.idx+1)%NERVES.length;S.sel={};nerve()}
+  function byId(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return M[i]}
+  function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return h}
+}
+
+function group(p){
+  var m=p[S.gi%p.length];
+  var col='var(--'+({root:'root',lat:'lat',post:'post',med:'med',cran:'cran'})[m.cord]+')';
+  var h='<div class="gstage"><div class="gtop"><span>'+(S.gi+1)+' / '+p.length+'</span><span>'+esc(m.reg.join(' \u00b7 '))+'</span><span style="margin-left:auto">Upper extremity muscle table</span></div>';
+  h+='<div class="gmid"><p class="gq">'+esc(m.vig)+'</p>';
+  if(S.greveal){
+    h+='<div class="ga" style="border-color:'+col+'"><div class="m">'+esc(m.name)+'</div><div class="n">'+esc(m.action)+' \u00b7 '+esc(m.nerve)+' ('+esc(m.roots)+')</div><div class="x">'+esc(m.mnem)+'</div></div>';
+  }else{
+    h+='<p class="gwait">Answers on the count of three</p>';
+  }
+  h+='</div><div class="gbot"><button class="gbtn" id="gp">\u2190</button><button class="gbtn" id="gr">'+(S.greveal?'Hide':'Reveal')+'</button><button class="gbtn" id="gn">\u2192</button><span style="margin-left:14px">Space reveals \u00b7 arrows move \u00b7 Esc exits</span></div></div>';
+  main.innerHTML=h;
+  $('#gr').onclick=function(){S.greveal=!S.greveal;group(p)};
+  $('#gp').onclick=function(){S.gi=(S.gi-1+p.length)%p.length;S.greveal=false;group(p)};
+  $('#gn').onclick=function(){S.gi=(S.gi+1)%p.length;S.greveal=false;group(p)};
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-m],[data-r],[data-go]'):null;
+  if(!t)return;
+  if(t.dataset.m)setMode(t.dataset.m);
+  else if(t.dataset.go)setMode(t.dataset.go);
+  else if(t.dataset.r){S.reg=t.dataset.r;S.idx=0;S.gi=0;S.revealed=false;S.greveal=false;S.sel={};chips();render()}
+});
+$('#reset').onclick=function(){
+  if(!window.confirm('Clear all progress on this device?'))return;
+  P={};store.clear();render();
+};
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;
+  var p=pool();
+  if(S.mode==='group'){
+    if(e.key==='ArrowRight'){e.preventDefault();S.gi=(S.gi+1)%p.length;S.greveal=false;group(p)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();S.gi=(S.gi-1+p.length)%p.length;S.greveal=false;group(p)}
+    else if(e.key===' '){e.preventDefault();S.greveal=!S.greveal;group(p)}
+    else if(e.key==='Escape'){setMode('home')}
+    return;
+  }
+  if(S.mode==='card'){
+    if(e.key==='ArrowRight'){e.preventDefault();S.idx=(S.idx+1)%p.length;S.revealed=false;card(p)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();S.idx=(S.idx-1+p.length)%p.length;S.revealed=false;card(p)}
+    else if(e.key===' '){e.preventDefault();S.revealed=!S.revealed;card(p)}
+    else if(S.revealed&&(e.key==='j'||e.key==='k')){var m=p[S.idx%p.length];record(m.id,e.key==='k');S.idx=(S.idx+1)%p.length;S.revealed=false;card(p)}
+  }
+});
+
+/* ============ BOOT ============ */
+store.load(function(v){P=v||{};chips();render()});
+</script>
+</body>
+</html>
