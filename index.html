@@ -405,7 +405,7 @@ var M=[
  action:'Supination',
  acts:[['supination']],
  nerve:'Radial nerve (posterior interosseous)',roots:'C6, C7',cord:'post',
- nkeys:['radial','posterior interosseous','pin'],
+ nkeys:['radial','posterior interosseous','pin'],ngroup:'pin',nlabel:'Posterior interosseous (deep radial) nerve',
  mnem:'The soup-spoon motion.',
  vig:'A patient has trouble turning doorknobs after a radial head resection. Which nerve is injured?',
  ask:'nerve',opts:['Median','Radial (posterior interosseous)','Ulnar','Musculocutaneous'],ci:1,
@@ -415,7 +415,7 @@ var M=[
  action:'Pronation',
  acts:[['pronation']],
  nerve:'Median nerve (anterior interosseous)',roots:'C8, T1',cord:'med',
- nkeys:['median','anterior interosseous','ain'],
+ nkeys:['median','anterior interosseous','ain'],ngroup:'ain',nlabel:'Anterior interosseous nerve',
  mnem:'The deepest pronator, right above the wrist.',
  vig:'A deep laceration just proximal to the wrist leaves a patient unable to pronate the forearm. Which muscle is cut?',
  ask:'muscle',opts:['Pronator teres','Supinator','Pronator quadratus','Brachioradialis'],ci:2,
@@ -429,10 +429,307 @@ var M=[
  mnem:'Palm down — pour a cup of tea.',
  vig:'Median nerve compression at the elbow produces weak pronation and forearm pain. Which muscle is both a compressor and a casualty?',
  ask:'muscle',opts:['Pronator teres','Pronator quadratus','Supinator','Flexor carpi radialis'],ci:0,
- expl:'The median nerve passes between the two heads of pronator teres — the muscle traps the nerve that supplies it.'}
+ expl:'The median nerve passes between the two heads of pronator teres — the muscle traps the nerve that supplies it.'},
+
+{id:'fcu',name:'Flexor carpi ulnaris',reg:['antforearm'],layer:'anterior forearm — superficial',
+ action:'Flexes the wrist; adducts the hand (ulnar deviation)',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'ulnar deviation (adduction)',a:[['ulna','deviation'],['adduction']]}],
+ nerve:'Ulnar nerve',roots:'C8',cord:'med',
+ nkeys:['ulnar'],ngroup:'ulnar',
+ mnem:'FCU pulls the wrist toward the ulna',
+ vig:'A patient has weak wrist flexion and cannot deviate the hand toward the ulna\u2014which muscle is affected?',
+ ask:'muscle',opts:['Flexor carpi radialis','Flexor carpi ulnaris','Extensor carpi ulnaris','Palmaris longus'],ci:1,
+ expl:'Ulnar nerve. Pair it with extensor carpi ulnaris — both pull the hand toward the ulna, one in flexion and one in extension.'},
+
+{id:'palmlong',name:'Palmaris longus',reg:['antforearm'],layer:'anterior forearm — superficial',
+ action:'Assists wrist flexion',
+ acts:[{l:'flexion',a:[['flexion']]}],
+ nerve:'Median nerve',roots:'\u2014',cord:'med',
+ nkeys:['median'],ngroup:'median',
+ mnem:'Palmaris longus = weak wrist flexor',
+ vig:'Which superficial anterior forearm muscle acts as a weak wrist flexor?',
+ ask:'muscle',opts:['Palmaris longus','Flexor carpi radialis','Flexor digitorum superficialis','Pronator teres'],ci:0,
+ expl:'Median nerve, superficial layer. It only assists wrist flexion, which is what separates it from the two carpi flexors on either side.'},
+
+{id:'fcr',name:'Flexor carpi radialis',reg:['antforearm'],layer:'anterior forearm — superficial',
+ action:'Flexes the wrist; abducts the hand (radial deviation)',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'radial deviation (abduction)',a:[['radi','deviation'],['abduction']]}],
+ nerve:'Median nerve',roots:'C6, C7',cord:'med',
+ nkeys:['median'],ngroup:'median',
+ mnem:'FCR pulls the wrist toward the radius',
+ vig:'A patient has weak wrist flexion and cannot deviate the hand toward the radius\u2014which muscle is affected?',
+ ask:'muscle',opts:['Flexor carpi ulnaris','Extensor carpi radialis longus','Flexor carpi radialis','Palmaris longus'],ci:2,
+ expl:'Median nerve. Radialis muscles deviate toward the radius; the flexor or extensor prefix tells you what they do at the wrist.'},
+
+{id:'fds',name:'Flexor digitorum superficialis',reg:['antforearm'],layer:'anterior forearm — intermediate',
+ action:'Flexes the MCP and PIP joints of digits 2-5',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'PIP joints of digits 2-5',a:[['pip'],['proximal','interphalangeal']]}],
+ nerve:'Median nerve',roots:'C7, C8, T1',cord:'med',
+ nkeys:['median'],ngroup:'median',
+ mnem:'Superficialis stops at the middle phalanx \u2192 PIP flexion',
+ vig:'A patient cannot flex the PIP joints of digits 2-5\u2014which muscle is weak?',
+ ask:'muscle',opts:['Flexor digitorum profundus','Flexor digitorum superficialis','Lumbricals','Flexor pollicis longus'],ci:1,
+ expl:'Median nerve. Superficialis inserts on the middle phalanx and stops at the PIP; profundus carries on to the distal phalanx and works the DIP.'},
+
+{id:'fdp23',name:'Flexor digitorum profundus (digits 2-3)',reg:['antforearm'],layer:'anterior forearm — deep',
+ action:'Flexes the MCP, PIP, and DIP joints of the index and middle fingers',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'DIP joints',a:[['dip'],['distal','interphalangeal']]}],
+ nerve:'Anterior interosseous nerve, from median nerve',roots:'C8',cord:'med',
+ nkeys:['anterior interosseous','ain','median'],ngroup:'ain',
+ nlabel:'Anterior interosseous nerve',
+ mnem:'Profundus reaches the distal phalanx \u2192 DIP flexion',
+ vig:'A patient cannot flex the DIP joints of the index and middle fingers\u2014which muscle/nerve is affected?',
+ ask:'nerve',opts:['Ulnar nerve','Anterior interosseous nerve','Posterior interosseous nerve','Recurrent branch of median nerve'],ci:1,
+ expl:'The lateral half of flexor digitorum profundus runs on the anterior interosseous branch of the median nerve. The medial half is ulnar — one muscle split between two nerves.'},
+
+{id:'fdp45',name:'Flexor digitorum profundus (digits 4-5)',reg:['antforearm'],layer:'anterior forearm — deep',
+ action:'Flexes the MCP, PIP, and DIP joints of the ring and little fingers',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'DIP joints',a:[['dip'],['distal','interphalangeal']]}],
+ nerve:'Ulnar nerve',roots:'T1',cord:'med',
+ nkeys:['ulnar'],ngroup:'ulnar',
+ mnem:'Medial FDP = ulnar nerve',
+ vig:'An ulnar nerve injury causes loss of DIP flexion in the ring and little fingers\u2014which muscle portion is affected?',
+ ask:'muscle',opts:['Flexor digitorum superficialis','Flexor digitorum profundus (digits 4-5)','Lumbricals 3-4','Flexor digiti minimi brevis'],ci:1,
+ expl:'Ulnar nerve. This is the medial half of profundus, the same muscle whose lateral half is median.'},
+
+{id:'fpl',name:'Flexor pollicis longus',reg:['antforearm'],layer:'anterior forearm — deep',
+ action:'Flexes the thumb at the CMC, MCP, and IP joints',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Anterior interosseous nerve, from median nerve',roots:'C8, T1',cord:'med',
+ nkeys:['anterior interosseous','ain','median'],ngroup:'ain',
+ nlabel:'Anterior interosseous nerve',
+ mnem:'Pollicis = thumb; longus reaches the distal thumb',
+ vig:'A patient cannot flex the thumb at the IP joint\u2014which muscle/nerve is affected?',
+ ask:'muscle',opts:['Flexor pollicis brevis','Flexor pollicis longus','Adductor pollicis','Opponens pollicis'],ci:1,
+ expl:'Anterior interosseous nerve. Only flexor pollicis longus reaches the distal phalanx of the thumb, so IP flexion is its signature; brevis stops at the MCP.'},
+
+{id:'ecrl',name:'Extensor carpi radialis longus',reg:['postforearm'],layer:'posterior forearm — superficial',
+ action:'Extends the wrist; abducts the hand (radial deviation)',
+ acts:[{l:'extension',a:[['extension']]},{l:'radial deviation (abduction)',a:[['radi','deviation'],['abduction']]}],
+ nerve:'Radial nerve',roots:'C6, C7',cord:'post',
+ nkeys:['radial'],ngroup:'radial',
+ mnem:'Radialis = radial deviation; extensor = extension',
+ vig:'A patient has weak wrist extension and radial deviation\u2014which superficial extensor is affected?',
+ ask:'muscle',opts:['Extensor carpi ulnaris','Extensor carpi radialis longus','Extensor digitorum','Flexor carpi radialis'],ci:1,
+ expl:'Radial nerve proper, before it gives off the deep branch. Extension with radial deviation is the radialis pattern.'},
+
+{id:'ecrb',name:'Extensor carpi radialis brevis',reg:['postforearm'],layer:'posterior forearm — superficial',
+ action:'Extends the wrist; abducts the hand (radial deviation)',
+ acts:[{l:'extension',a:[['extension']]},{l:'radial deviation (abduction)',a:[['radi','deviation'],['abduction']]}],
+ nerve:'Deep branch of radial nerve',roots:'C6, C7',cord:'post',
+ nkeys:['deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Brevis has the same wrist actions as longus',
+ vig:'A deep radial nerve lesion weakens wrist extension and radial deviation\u2014which muscle is involved?',
+ ask:'muscle',opts:['Extensor carpi radialis longus','Extensor carpi radialis brevis','Extensor carpi ulnaris','Brachioradialis'],ci:1,
+ expl:'Brevis sits on the deep branch while longus is on the radial nerve proper. The nerve separates them, not the action.'},
+
+{id:'edig',name:'Extensor digitorum',reg:['postforearm'],layer:'posterior forearm — superficial',
+ action:'Extends the MCP joints of digits 2-4; assists IP extension through the extensor expansion; assists wrist extension',
+ acts:[{l:'extension',a:[['extension']]},{l:'MCP joints',a:[['mcp'],['metacarpophalangeal']]}],
+ nerve:'Posterior interosseous nerve / deep radial branch',roots:'C6, C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Digitorum extends the digits',
+ vig:'A patient cannot extend the MCP joints of the index, middle, and ring fingers\u2014which muscle is weak?',
+ ask:'muscle',opts:['Extensor indicis','Extensor digiti minimi','Extensor digitorum','Extensor pollicis longus'],ci:2,
+ expl:'Posterior interosseous nerve. A PIN lesion gives finger drop without wrist drop, because extensor carpi radialis longus is still supplied by the radial nerve proper.'},
+
+{id:'edm',name:'Extensor digiti minimi',reg:['postforearm'],layer:'posterior forearm — superficial',
+ action:'Extends the little finger at the MCP and IP joints; assists wrist extension',
+ acts:[{l:'extension',a:[['extension']]},{l:'little finger',a:[['little'],['minimi'],['fifth'],['digit 5']]}],
+ nerve:'Posterior interosseous nerve / deep radial branch',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Minimi = little finger',
+ vig:'A patient cannot independently extend the little finger\u2014which muscle is affected?',
+ ask:'muscle',opts:['Extensor digitorum','Extensor digiti minimi','Abductor digiti minimi','Extensor indicis'],ci:1,
+ expl:'Posterior interosseous nerve. It lets the little finger extend on its own, the way extensor indicis does for the index.'},
+
+{id:'ecu',name:'Extensor carpi ulnaris',reg:['postforearm'],layer:'posterior forearm — superficial',
+ action:'Extends the wrist; adducts the hand (ulnar deviation)',
+ acts:[{l:'extension',a:[['extension']]},{l:'ulnar deviation (adduction)',a:[['ulna','deviation'],['adduction']]}],
+ nerve:'Posterior interosseous nerve / deep radial branch',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'ECU extends and pulls toward the ulna',
+ vig:'A patient has weak wrist extension and ulnar deviation\u2014which muscle is affected?',
+ ask:'muscle',opts:['Flexor carpi ulnaris','Extensor carpi radialis brevis','Extensor carpi ulnaris','Extensor digitorum'],ci:2,
+ expl:'Posterior interosseous nerve. Acting with flexor carpi ulnaris it gives pure ulnar deviation, since the flexion and extension cancel out.'},
+
+{id:'apl',name:'Abductor pollicis longus',reg:['postforearm'],layer:'posterior forearm — deep',
+ action:'Abducts the thumb at the CMC joint',
+ acts:[{l:'abduction',a:[['abduction']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Posterior interosseous nerve',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'APL = Abducts Pollicis Longus',
+ vig:'A patient cannot abduct the thumb at the CMC joint\u2014which deep posterior forearm muscle is weak?',
+ ask:'muscle',opts:['Abductor pollicis brevis','Abductor pollicis longus','Extensor pollicis brevis','Adductor pollicis'],ci:1,
+ expl:'Posterior interosseous nerve. Keep the pair straight: abductor pollicis longus is radial, abductor pollicis brevis is median via the recurrent branch.'},
+
+{id:'epb',name:'Extensor pollicis brevis',reg:['postforearm'],layer:'posterior forearm — deep',
+ action:'Extends the thumb at the CMC and MCP joints',
+ acts:[{l:'extension',a:[['extension']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Posterior interosseous nerve',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Brevis acts more proximally at the thumb',
+ vig:'A patient can extend the thumb IP joint but has weak MCP extension\u2014which muscle is affected?',
+ ask:'muscle',opts:['Extensor pollicis longus','Extensor pollicis brevis','Abductor pollicis longus','Extensor indicis'],ci:1,
+ expl:'Posterior interosseous nerve. Brevis stops at the MCP; longus carries on to the IP joint, which is why IP extension is spared here.'},
+
+{id:'epl',name:'Extensor pollicis longus',reg:['postforearm'],layer:'posterior forearm — deep',
+ action:'Extends the thumb at the CMC, MCP, and IP joints',
+ acts:[{l:'extension',a:[['extension']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Posterior interosseous nerve',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Longus reaches the distal thumb/IP joint',
+ vig:'A patient cannot extend the thumb at the IP joint\u2014which muscle is affected?',
+ ask:'muscle',opts:['Extensor pollicis brevis','Extensor indicis','Extensor pollicis longus','Abductor pollicis longus'],ci:2,
+ expl:'Posterior interosseous nerve. The only thumb extensor reaching the IP joint, and it forms the ulnar border of the anatomical snuffbox.'},
+
+{id:'eind',name:'Extensor indicis',reg:['postforearm'],layer:'posterior forearm — deep',
+ action:'Extends the index finger at the MCP and IP joints',
+ acts:[{l:'extension',a:[['extension']]},{l:'index finger',a:[['index'],['indicis']]}],
+ nerve:'Posterior interosseous nerve',roots:'C7, C8',cord:'post',
+ nkeys:['posterior interosseous','pin','deep radial','radial'],ngroup:'pin',
+ nlabel:'Posterior interosseous (deep radial) nerve',
+ mnem:'Indicis = index finger',
+ vig:'A patient cannot independently extend the index finger\u2014which muscle is weak?',
+ ask:'muscle',opts:['Extensor digitorum','Extensor indicis','Extensor digiti minimi','Lumbricals 1-2'],ci:1,
+ expl:'Posterior interosseous nerve. Extensor indicis is what allows pointing with the other fingers folded down.'},
+
+{id:'lumb12',name:'Lumbricals 1-2 (digits 2-3)',reg:['hand'],layer:'intrinsic hand — central compartment',
+ action:'Flex the MCP joints and extend the IP joints of the index and middle fingers',
+ acts:[{l:'MCP flexion',a:[['flexion']]},{l:'IP extension',a:[['extension']]}],
+ nerve:'Median nerve',roots:'C8, T1',cord:'med',
+ nkeys:['median'],ngroup:'median',
+ mnem:'Lumbricals flex MCP and extend IP; lateral 2 are median',
+ vig:'A median nerve injury causes loss of MCP flexion with IP extension in digits 2-3\u2014which muscles are affected?',
+ ask:'muscle',opts:['Lumbricals 3-4','Dorsal interossei','Lumbricals 1-2','Palmar interossei'],ci:2,
+ expl:'Median nerve. The lateral two lumbricals are median and the medial two are ulnar — the same lateral-medial split seen in flexor digitorum profundus.'},
+
+{id:'lumb34',name:'Lumbricals 3-4 (digits 4-5)',reg:['hand'],layer:'intrinsic hand — central compartment',
+ action:'Flex the MCP joints and extend the IP joints of the ring and little fingers',
+ acts:[{l:'MCP flexion',a:[['flexion']]},{l:'IP extension',a:[['extension']]}],
+ nerve:'Ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['ulnar'],ngroup:'ulnar',
+ mnem:'Lumbricals flex MCP and extend IP; medial 2 are ulnar',
+ vig:'An ulnar nerve injury causes loss of MCP flexion with IP extension in digits 4-5\u2014which muscles are affected?',
+ ask:'muscle',opts:['Lumbricals 1-2','Lumbricals 3-4','Palmar interossei','Flexor digiti minimi brevis'],ci:1,
+ expl:'Ulnar nerve. Their loss drives the ulnar claw: the MCPs hyperextend and the IPs flex in the ring and little fingers.'},
+
+{id:'dorsint',name:'Dorsal interossei',reg:['hand'],layer:'intrinsic hand — interossei',
+ action:'Abduct digits 2-4 at the MCP joints; flex MCP joints and extend IP joints',
+ acts:[{l:'abduction',a:[['abduction']]},{l:'MCP flexion',a:[['flexion']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'DAB: Dorsal interossei ABduct',
+ vig:'A patient cannot spread the fingers apart\u2014which intrinsic muscles are weak?',
+ ask:'muscle',opts:['Palmar interossei','Lumbricals','Dorsal interossei','Thenar muscles'],ci:2,
+ expl:'Deep branch of the ulnar nerve. DAB — dorsal interossei abduct; PAD — palmar interossei adduct.'},
+
+{id:'palmint',name:'Palmar interossei',reg:['hand'],layer:'intrinsic hand — interossei',
+ action:'Adduct digits 2, 4, and 5 at the MCP joints; flex MCP joints and extend IP joints',
+ acts:[{l:'adduction',a:[['adduction']]},{l:'MCP flexion',a:[['flexion']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'PAD: Palmar interossei ADduct',
+ vig:'A patient cannot bring the fingers together\u2014which intrinsic muscles are weak?',
+ ask:'muscle',opts:['Dorsal interossei','Palmar interossei','Lumbricals 3-4','Adductor pollicis'],ci:1,
+ expl:'Deep branch of the ulnar nerve. Both sets of interossei also flex the MCPs and extend the IPs, which is why they share the lumbrical action.'},
+
+{id:'apb',name:'Abductor pollicis brevis',reg:['hand'],layer:'thenar eminence',
+ action:'Abducts the thumb at the CMC and MCP joints',
+ acts:[{l:'abduction',a:[['abduction']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Recurrent branch of median nerve',roots:'C8, T1',cord:'med',
+ nkeys:['recurrent','median'],ngroup:'recurrent',
+ nlabel:'Recurrent branch of median nerve',
+ mnem:'Thenar OAF: Opponens, Abductor, Flexor',
+ vig:'A recurrent median nerve injury causes weak thumb abduction\u2014which muscle is affected?',
+ ask:'muscle',opts:['Abductor pollicis longus','Abductor pollicis brevis','Opponens pollicis','Adductor pollicis'],ci:1,
+ expl:'Recurrent branch of the median nerve — the branch compressed in carpal tunnel syndrome, which is why thenar wasting shows up there.'},
+
+{id:'fpb',name:'Flexor pollicis brevis',reg:['hand'],layer:'thenar eminence',
+ action:'Flexes the thumb at the CMC and MCP joints',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Recurrent branch of median nerve',roots:'C8, T1',cord:'med',
+ nkeys:['recurrent','median'],ngroup:'recurrent',
+ nlabel:'Recurrent branch of median nerve',
+ mnem:'Thenar OAF: Opponens, Abductor, Flexor',
+ vig:'A patient cannot flex the thumb at the MCP joint\u2014which thenar muscle is weak?',
+ ask:'muscle',opts:['Flexor pollicis longus','Opponens pollicis','Flexor pollicis brevis','Adductor pollicis'],ci:2,
+ expl:'Recurrent branch of the median nerve. Brevis works the MCP; longus is the one that reaches the IP joint.'},
+
+{id:'oppoll',name:'Opponens pollicis',reg:['hand'],layer:'thenar eminence',
+ action:'Opposes the thumb at the CMC joint',
+ acts:[{l:'opposition',a:[['oppos']]}],
+ nerve:'Recurrent branch of median nerve',roots:'C8, T1',cord:'med',
+ nkeys:['recurrent','median'],ngroup:'recurrent',
+ nlabel:'Recurrent branch of median nerve',
+ mnem:'Opponens performs opposition',
+ vig:'A patient cannot bring the thumb across the palm to touch the fingertips\u2014which muscle is affected?',
+ ask:'muscle',opts:['Adductor pollicis','Abductor pollicis brevis','Flexor pollicis brevis','Opponens pollicis'],ci:3,
+ expl:'Recurrent branch of the median nerve. Opposition is the movement that makes the thumb useful, and it goes early in carpal tunnel syndrome.'},
+
+{id:'addpoll',name:'Adductor pollicis',reg:['hand'],layer:'deep palm / thumb',
+ action:'Adducts the thumb at the CMC and MCP joints',
+ acts:[{l:'adduction',a:[['adduction']]},{l:'at the thumb',a:[['thumb'],['pollicis']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'Adductor pollicis is the ulnar-innervated thumb adductor',
+ vig:'A patient cannot firmly hold a sheet of paper between the thumb and index finger\u2014which muscle is weak?',
+ ask:'muscle',opts:['Abductor pollicis brevis','Flexor pollicis longus','Adductor pollicis','Opponens pollicis'],ci:2,
+ expl:'Deep branch of the ulnar nerve — the one thumb muscle that is not median. Its weakness produces the Froment sign, where the thumb IP joint flexes to compensate.'},
+
+{id:'abdmin',name:'Abductor digiti minimi',reg:['hand'],layer:'hypothenar eminence',
+ action:'Abducts the little finger at the MCP joint',
+ acts:[{l:'abduction',a:[['abduction']]},{l:'little finger',a:[['little'],['minimi'],['fifth'],['digit 5']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'Abductor + minimi = abducts the little finger',
+ vig:'A patient cannot move the little finger away from the ring finger\u2014which muscle is affected?',
+ ask:'muscle',opts:['Extensor digiti minimi','Abductor digiti minimi','Palmar interossei','Opponens digiti minimi'],ci:1,
+ expl:'Deep branch of the ulnar nerve. The hypothenar group mirrors the thenar group — abductor, flexor, opponens — but all of it is ulnar.'},
+
+{id:'flexmin',name:'Flexor digiti minimi brevis',reg:['hand'],layer:'hypothenar eminence',
+ action:'Flexes the little finger at the MCP joint',
+ acts:[{l:'flexion',a:[['flexion']]},{l:'little finger',a:[['little'],['minimi'],['fifth'],['digit 5']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'Flexor + minimi = flexes the little finger',
+ vig:'A patient cannot flex the little finger at the MCP joint\u2014which intrinsic muscle is weak?',
+ ask:'muscle',opts:['Flexor digitorum profundus (digits 4-5)','Lumbricals 3-4','Flexor digiti minimi brevis','Abductor digiti minimi'],ci:2,
+ expl:'Deep branch of the ulnar nerve. It acts at the MCP joint only; the long flexors handle the PIP and DIP.'},
+
+{id:'oppmin',name:'Opponens digiti minimi',reg:['hand'],layer:'hypothenar eminence',
+ action:'Opposes the little finger at the CMC joint',
+ acts:[{l:'opposition',a:[['oppos']]}],
+ nerve:'Deep branch of ulnar nerve',roots:'C8, T1',cord:'med',
+ nkeys:['deep ulnar','ulnar'],ngroup:'deepulnar',
+ nlabel:'Deep branch of ulnar nerve',
+ mnem:'Opponens digiti minimi opposes digit 5',
+ vig:'A patient cannot cup the hand by opposing the fifth metacarpal\u2014which muscle is affected?',
+ ask:'muscle',opts:['Abductor digiti minimi','Flexor digiti minimi brevis','Opponens pollicis','Opponens digiti minimi'],ci:3,
+ expl:'Deep branch of the ulnar nerve. It rotates the fifth metacarpal to deepen the palm, which is what lets the hand cup around an object.'}
 ];
 
-var REG=[{k:'all',n:'All'},{k:'scapula',n:'Scapula'},{k:'shoulder',n:'Shoulder'},{k:'elbow',n:'Elbow'},{k:'radioulnar',n:'Radioulnar'},{k:'sits',n:'SITS'}];
+var REG=[{k:'all',n:'All'},{k:'scapula',n:'Scapula'},{k:'shoulder',n:'Shoulder'},{k:'elbow',n:'Elbow'},{k:'radioulnar',n:'Radioulnar'},{k:'antforearm',n:'Ant forearm'},{k:'postforearm',n:'Post forearm'},{k:'hand',n:'Hand'},{k:'sits',n:'SITS'}];
+
+M.forEach(function(m){
+  m.layer=m.layer||m.reg[0];
+  m.acts=m.acts.map(function(a){
+    if(Object.prototype.toString.call(a)==='[object Array]')return{l:a.join(' '),a:[a]};
+    return a;
+  });
+});
 
 /* ============ STORAGE ============ */
 var KEY='uemt-progress-v1';
@@ -480,6 +777,7 @@ function norm(s){
      .replace(/\bpronat(e|es|ing|ed)\b/g,'pronation')
      .replace(/\belevat(e|es|ing|ed)\b/g,'elevation')
      .replace(/\bdepress(es|ing|ed)?\b/g,'depression')
+     .replace(/\bdeviat(e|es|ing|ed|ion)\b/g,'deviation')
      .replace(/\bprotract(s|ing|ed)?\b/g,'protraction')
      .replace(/\bretract(s|ing|ed)?\b/g,'retraction')
      .replace(/\b(internal|internally|inward|inwards|medially)\b/g,'medial')
@@ -491,17 +789,18 @@ function norm(s){
 function segs(s){return norm(s).split(/[,;/+]|\band\b|\bplus\b/).map(function(x){return x.trim()}).filter(Boolean)}
 function hasAll(hay,words){for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])<0)return false}return true}
 
-function gradeActions(input,keys){
-  if(!norm(input))return{state:'miss',got:0,total:keys.length,missing:keys.map(join)};
+function gradeActions(input,reqs){
+  if(!norm(input))return{state:'miss',got:0,total:reqs.length,missing:reqs.map(function(r){return r.l})};
   var sg=segs(input),full=norm(input),got=0,missing=[];
-  for(var i=0;i<keys.length;i++){
-    var hit=false;
-    for(var j=0;j<sg.length;j++){if(hasAll(sg[j],keys[i])){hit=true;break}}
-    if(!hit&&hasAll(full,keys[i]))hit=true;
-    if(hit)got++;else missing.push(join(keys[i]));
+  for(var i=0;i<reqs.length;i++){
+    var alts=reqs[i].a,hit=false;
+    for(var k=0;k<alts.length&&!hit;k++){
+      for(var j=0;j<sg.length;j++){if(hasAll(sg[j],alts[k])){hit=true;break}}
+      if(!hit&&hasAll(full,alts[k]))hit=true;
+    }
+    if(hit)got++;else missing.push(reqs[i].l);
   }
-  return{state:got===keys.length?'ok':(got>0?'part':'miss'),got:got,total:keys.length,missing:missing};
-  function join(k){return k.join(' ')}
+  return{state:got===reqs.length?'ok':(got>0?'part':'miss'),got:got,total:reqs.length,missing:missing};
 }
 function gradeNerve(input,nkeys){
   var s=norm(input);
@@ -567,7 +866,7 @@ function home(){
     ['nerve','04','Nerve-first','Given a nerve, select every muscle it supplies. No partial credit here.']
   ];
   var h='<section class="hero"><h1>Every muscle, its action, and the nerve that runs it.</h1>'+
-   '<p>Twenty-two muscles from the scapula to the radioulnar joint. Color marks where each nerve leaves the brachial plexus, so cord of origin sticks without being memorized separately.</p></section>';
+   '<p>Forty-nine muscles from the scapula to the fingertips. Color marks where each nerve leaves the brachial plexus, so cord of origin sticks without being memorized separately.</p></section>';
   h+='<div class="modegrid">';
   modes.forEach(function(m){h+='<button class="modecard" data-go="'+m[0]+'"><span class="rib post" style="background:var(--ink)"></span><span class="body"><span class="k">'+m[1]+'</span><span class="t" style="display:block">'+m[2]+'</span><span class="d" style="display:block">'+m[3]+'</span></span></button>'});
   h+='</div>';
@@ -580,7 +879,7 @@ function home(){
      li('cran','Cranial nerve XI','spinal accessory')+
      li('lat','Lateral cord','musculocutaneous, lateral pectoral')+
      li('post','Posterior cord','axillary, radial, thoracodorsal, subscapulars')+
-     li('med','Medial cord','medial pectoral, median')+
+     li('med','Medial cord','medial pectoral, median, ulnar')+
      '</ul><p style="font-size:13px;color:var(--ink3);margin-top:14px">Median nerve takes contributions from both the medial and lateral cords; it is filed under medial here.</p></div>';
   main.innerHTML=h;
   function li(k,name,list){return '<li><span class="cdot '+k+'"></span><span><b>'+name+'</b><br>'+list+'</span></li>'}
@@ -588,7 +887,7 @@ function home(){
 
 function table(p){
   var groups={},order=[];
-  p.forEach(function(m){var g=m.reg[0];if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(m)});
+  p.forEach(function(m){var g=m.layer;if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(m)});
   var h='<p class="eyebrow">Mode 01</p><h2>Fill the table</h2><p class="sub">Nerve name only \u2014 root levels are never required. Multi-action muscles give partial credit.</p>';
   h+='<table class="tbl"><thead><tr><th style="width:26%">Muscle</th><th style="width:37%">Action</th><th style="width:37%">Nerve</th></tr></thead><tbody>';
   order.forEach(function(g){
@@ -701,7 +1000,14 @@ function nerve(){
   var correct=n.ms.slice();
   var others=M.filter(function(m){return correct.indexOf(m.id)<0});
   var picked=[];var seed=S.idx*7+3;
-  var shuffled=others.slice().sort(function(a,b){return hash(a.id+seed)-hash(b.id+seed)});
+  var cregs={};correct.forEach(function(id){byId(id).reg.forEach(function(r){cregs[r]=1})});
+  var near=[],far=[];
+  others.forEach(function(m){
+    var t=false;m.reg.forEach(function(r){if(cregs[r])t=true});
+    (t?near:far).push(m);
+  });
+  var by=function(a,b){return hash(a.id+seed)-hash(b.id+seed)};
+  var shuffled=near.sort(by).concat(far.sort(by));
   picked=shuffled.slice(0,Math.max(4,8-correct.length));
   var all=correct.map(byId).concat(picked).sort(function(a,b){return hash(a.id+seed*2)-hash(b.id+seed*2)});
   if(!S.sel)S.sel={};
